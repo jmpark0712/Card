@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Letter 💌</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ffb6c1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="#ffb6c1">
+  <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+  <div class="backdrop"></div>
+  <div class="window" id="card">
+    <div class="title-bar">
+      <span class="title-text">💌 valentine.exe</span>
+      <div class="title-buttons">
+        <span class="title-btn">─</span>
+        <span class="title-btn">□</span>
+        <span class="title-btn">✕</span>
+      </div>
+    </div>
+    <div class="content">
+      <div class="hearts-decoration" aria-hidden="true">♥ ♥ ♥</div>
+      <p class="question" id="question">Will you be my Valentine?</p>
+      <div class="button-row" id="button-row">
+        <button class="btn btn-yes" id="btn-yes">YES</button>
+        <button class="btn btn-no" id="btn-no">NO</button>
+      </div>
+      <div class="result hidden" id="result">
+        <p class="thank-you">Thank you ❤️</p>
+        <div class="floating-hearts" id="floating-hearts"></div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

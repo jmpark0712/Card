@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffe4e9;
+  font-family: 'Press Start 2P', monospace;
+  overflow: hidden;
+}
+
+/* Subtle animated background */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 182, 193, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 105, 135, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 228, 233, 1) 0%, #ffd6e0 100%);
+  z-index: 0;
+}
+
+/* Retro popup window */
+.window {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border: 3px solid #333;
+  border-radius: 12px;
+  box-shadow:
+    6px 6px 0 #333,
+    0 0 40px rgba(255, 105, 135, 0.3);
+  width: 90vw;
+  max-width: 420px;
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Title bar */
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #ff6b8a, #ff8fab);
+  padding: 8px 12px;
+  border-radius: 9px 9px 0 0;
+  border-bottom: 3px solid #333;
+  user-select: none;
+}
+
+.title-text {
+  font-size: 10px;
+  color: #fff;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+}
+
+.title-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.title-btn {
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border: 2px solid #333;
+  border-radius: 4px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  line-height: 1;
+  cursor: default;
+}
+
+/* Content area */
+.content {
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.hearts-decoration {
+  font-size: 20px;
+  color: #ff6b8a;
+  margin-bottom: 20px;
+  animation: pulse 1.5s ease-in-out infinite;
+  letter-spacing: 8px;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.question {
+  font-size: 13px;
+  color: #333;
+  line-height: 2;
+  margin-bottom: 28px;
+  word-break: keep-all;
+}
+
+/* Buttons */
+.button-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 60px;
+  align-items: center;
+  position: relative;
+}
+
+.btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  padding: 14px 28px;
+  border: 3px solid #333;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  box-shadow: 3px 3px 0 #333;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #333;
+}
+
+.btn-yes {
+  background: #ff6b8a;
+  color: #fff;
+}
+
+.btn-yes:hover {
+  background: #ff4d73;
+}
+
+.btn-no {
+  background: #fff;
+  color: #333;
+  transition: none;
+}
+
+.btn-no.escaping {
+  position: fixed;
+  z-index: 100;
+}
+
+/* Result */
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.thank-you {
+  font-size: 16px;
+  color: #ff4d73;
+  animation: thankYouPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  line-height: 2;
+}
+
+@keyframes thankYouPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Floating hearts animation */
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 24px;
+  animation: floatUp 3s ease-in forwards;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100vh) rotate(720deg) scale(0.5);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .window {
+    width: 94vw;
+    max-width: none;
+  }
+
+  .content {
+    padding: 24px 16px;
+  }
+
+  .question {
+    font-size: 11px;
+  }
+
+  .btn {
+    font-size: 10px;
+    padding: 12px 20px;
+  }
+
+  .title-text {
+    font-size: 8px;
+  }
+}
